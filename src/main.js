@@ -21,6 +21,7 @@ import { initCaseVideo } from './js/media.js';
 import { initTeam } from './js/team.js';
 import { initMobileCta } from './js/mcta.js';
 import { initClients } from './js/clients.js';
+import { initVoice } from './js/voice.js';
 
 const root = document.documentElement;
 const motion = root.classList.contains('motion'); // definido no <head>: false se prefers-reduced-motion
@@ -34,6 +35,7 @@ initCaseVideo(config);
 initTeam();
 initMobileCta();
 initClients();
+initVoice();
 
 if (motion) {
   splitHeadings();
