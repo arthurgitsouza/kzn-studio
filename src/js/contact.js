@@ -42,10 +42,20 @@ export function applyConfig(config) {
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
   // Só rastreia no site publicado: no servidor de desenvolvimento (npm run dev) não manda visita falsa para o Pixel/GTM do cliente
-  if (!import.meta.env?.DEV) injectTracking(config.tracking || {});
+  // Também não roda em prévias (Vercel, Cloudflare, localhost): só no domínio oficial definido em siteUrl.
+  if (!import.meta.env?.DEV && isProductionHost(config)) injectTracking(config.tracking || {});
 
   if (import.meta.env?.DEV && /^5598?0+$/.test(String(config.whatsapp.number))) {
     console.info('[KZN] WhatsApp ainda é o número de exemplo — troque em src/config.js');
+  }
+}
+
+function isProductionHost(config) {
+  try {
+    const prod = new URL(config.siteUrl).hostname.replace(/^www\./, '');
+    return location.hostname.replace(/^www\./, '') === prod;
+  } catch {
+    return false;
   }
 }
 
