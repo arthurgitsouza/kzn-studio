@@ -34,6 +34,11 @@ const icons = [
   'browser',
   'globe-simple',
   'pen-nib',
+  // dores da seção "O problema"
+  'crosshair',
+  'image-broken',
+  'arrow-square-out',
+  'link-break',
 ];
 
 const symbols = icons.map((name) => {

@@ -7,6 +7,7 @@ import 'lenis/dist/lenis.css';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/sections.css';
+import './styles/v2.css';
 
 import { config } from './config.js';
 import { applyConfig } from './js/contact.js';
@@ -18,6 +19,7 @@ import { initForm } from './js/form.js';
 import { initAnchors } from './js/anchors.js';
 import { initCaseVideo } from './js/media.js';
 import { initTeam } from './js/team.js';
+import { initMobileCta } from './js/mcta.js';
 
 const root = document.documentElement;
 const motion = root.classList.contains('motion'); // definido no <head>: false se prefers-reduced-motion
@@ -29,6 +31,7 @@ initForm(config);
 initAnchors();
 initCaseVideo(config);
 initTeam();
+initMobileCta();
 
 if (motion) {
   splitHeadings();
