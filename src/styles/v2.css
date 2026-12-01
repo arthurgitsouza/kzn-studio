@@ -611,4 +611,133 @@
       transition: none;
     }
   }
+
+  /* ═══════════ CLIENTES: logos em branco + segmento ao passar o mouse / tocar ═══════════ */
+  .proof__hint {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .proof__hint .hint-hover {
+    display: none;
+  }
+  @media (hover: hover) {
+    .proof__hint .hint-hover {
+      display: inline;
+    }
+    .proof__hint .hint-touch {
+      display: none;
+    }
+  }
+  .clients {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .client {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 124px;
+    padding: 1.2rem 1rem;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    cursor: default;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .client img {
+    width: auto;
+    height: 46px;
+    max-width: min(150px, 80%);
+    object-fit: contain;
+    opacity: 0.78;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+  .client__info {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 1px;
+    padding: 0 0.8rem 0.85rem;
+    text-align: center;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .client__info b {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .client.is-open,
+  .client:focus-visible {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .client:focus-visible {
+    box-shadow: 0 0 0 2px var(--red);
+  }
+  .client.is-open img,
+  .client:focus-visible img {
+    opacity: 1;
+    transform: translateY(-20px) scale(0.86);
+  }
+  .client.is-open .client__info,
+  .client:focus-visible .client__info {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .client:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .client:hover img {
+      opacity: 1;
+      transform: translateY(-20px) scale(0.86);
+    }
+    .client:hover .client__info {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (min-width: 768px) {
+    .clients {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .client {
+      min-height: 150px;
+    }
+    .client img {
+      height: 56px;
+      max-width: min(180px, 70%);
+    }
+    .client__info {
+      font-size: 0.82rem;
+      padding-bottom: 1.1rem;
+    }
+    .client.is-open img,
+    .client:focus-visible img {
+      transform: translateY(-22px) scale(0.86);
+    }
+  }
+  @media (min-width: 768px) and (hover: hover) {
+    .client:hover img {
+      transform: translateY(-22px) scale(0.86);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .client img,
+    .client__info {
+      transition: opacity 0.2s ease;
+    }
+  }
 }

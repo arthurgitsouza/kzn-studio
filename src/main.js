@@ -20,6 +20,7 @@ import { initAnchors } from './js/anchors.js';
 import { initCaseVideo } from './js/media.js';
 import { initTeam } from './js/team.js';
 import { initMobileCta } from './js/mcta.js';
+import { initClients } from './js/clients.js';
 
 const root = document.documentElement;
 const motion = root.classList.contains('motion'); // definido no <head>: false se prefers-reduced-motion
@@ -32,6 +33,7 @@ initAnchors();
 initCaseVideo(config);
 initTeam();
 initMobileCta();
+initClients();
 
 if (motion) {
   splitHeadings();
