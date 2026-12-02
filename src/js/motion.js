@@ -39,6 +39,7 @@ export async function initMotion({ ready }) {
   scrubWords();
   method();
   counters();
+  pieces();
   subheroColors();
 
   if (window.matchMedia(FINE).matches) magnetic();
@@ -82,9 +83,9 @@ const playBlocks = (els) =>
   gsap.to(els, {
     opacity: 1,
     y: 0,
-    duration: 0.95,
+    duration: 0.45, // fades curtos (~400 ms): a página não fica esperando o texto aparecer
     ease: 'power3.out',
-    stagger: 0.085,
+    stagger: 0.05,
     overwrite: 'auto',
     onComplete() {
       els.forEach((el) => {
@@ -208,7 +209,7 @@ function counters() {
       o.v = 0;
       tween = gsap.to(o, {
         v: end,
-        duration: 1.8,
+        duration: 0.9, // contagem rápida, só ao entrar na tela
         ease: 'power2.out',
         onUpdate: () => (el.textContent = prefix + fmt(dec ? o.v : Math.round(o.v)) + suffix),
       });
@@ -250,6 +251,33 @@ function subheroColors() {
   };
 
   ScrollTrigger.create({ trigger, start: 'top 88%', end: 'bottom 12%', onEnter: play, onEnterBack: play, onLeave: clear, onLeaveBack: clear });
+}
+
+/* Seção "Como resolvemos": as 4 frentes chegam soltas e desalinhadas (como as peças da seção "O problema")
+   e se encaixam numa barra só conforme o scroll. No celular elas só se aproximam (deslocamento menor). */
+function pieces() {
+  const bar = document.querySelector('[data-pieces]');
+  if (!bar) return;
+  const items = [...bar.querySelectorAll('.piece')];
+  const small = window.matchMedia('(max-width: 639px)').matches;
+  const k = small ? 0.35 : 1;
+  // ponto de partida de cada peça (x, y em px e rotação), lembrando o desenho das peças soltas
+  const from = [
+    { x: -60, y: -70, r: -7 },
+    { x: 40, y: 50, r: 8 },
+    { x: -30, y: -55, r: 6 },
+    { x: 70, y: 40, r: -5 },
+  ];
+  gsap.set(bar, { borderColor: 'rgba(228,17,29,0)', boxShadow: '0 0 0 rgba(228,17,29,0)' });
+  const tl = gsap.timeline({
+    defaults: { ease: 'power2.out' },
+    scrollTrigger: { trigger: bar, start: 'top 98%', end: 'top 62%', scrub: 0.6 },
+  });
+  items.forEach((el, i) => {
+    const f = from[i % from.length];
+    tl.fromTo(el, { x: f.x * k, y: f.y * k, rotation: f.r * k, opacity: 0.35 }, { x: 0, y: 0, rotation: 0, opacity: 1 }, 0);
+  });
+  tl.to(bar, { borderColor: 'rgba(228,17,29,0.6)', boxShadow: '0 0 32px rgba(228,17,29,0.22)', duration: 0.3 }, 0.7);
 }
 
 /* Botões magnéticos (desktop com mouse) */

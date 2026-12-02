@@ -71,6 +71,7 @@ export function initTeam() {
     r.addEventListener('focusout', leave);
   });
   document.addEventListener('pointerdown', (e) => {
+    if (window.matchMedia('(max-width: 899px)').matches) return;
     if (active && !e.target.closest('.hit, .row')) {
       stopTour();
       set(null);
@@ -78,8 +79,48 @@ export function initTeam() {
   });
   document.addEventListener('keydown', (e) => e.key === 'Escape' && (stopTour(), set(null)));
 
-  // Passeio ao entrar na seção (refaz a cada visita); não roda com movimento reduzido
-  if (reduce || !('IntersectionObserver' in window)) return;
+  // Celular e tablet: a lista é um carrossel por toque. O card que está no começo do carrossel define quem fica em destaque,
+  // e tocar numa pessoa da foto leva o carrossel até o card dela.
+  const small = window.matchMedia('(max-width: 899px)');
+  const list = root.querySelector('.team__list');
+  const dots = [...root.querySelectorAll('.team__dots i')];
+  const paintDots = (id) => dots.forEach((d, i) => d.classList.toggle('is-on', rows[i]?.dataset.m === id));
+  if (list && 'IntersectionObserver' in window) {
+    let fromTap = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!small.matches || fromTap) return;
+        const best = entries.filter((e) => e.isIntersecting).sort((x, y) => y.intersectionRatio - x.intersectionRatio)[0];
+        if (!best) return;
+        const id = best.target.dataset.m;
+        stopTour();
+        set(id);
+        paintDots(id);
+      },
+      { root: list, threshold: [0.6, 0.9] },
+    );
+    rows.forEach((r) => io.observe(r));
+    hits.forEach((h) =>
+      h.addEventListener('click', () => {
+        if (!small.matches) return;
+        const row = rows.find((r) => r.dataset.m === h.dataset.m);
+        if (!row) return;
+        fromTap = true;
+        paintDots(row.dataset.m);
+        const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+        const left = list.scrollLeft + row.parentElement.getBoundingClientRect().left - list.getBoundingClientRect().left - pad;
+        list.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+        setTimeout(() => (fromTap = false), 600);
+      }),
+    );
+    if (small.matches) {
+      set(rows[0]?.dataset.m);
+      paintDots(rows[0]?.dataset.m);
+    }
+  }
+
+  // Passeio ao entrar na seção (refaz a cada visita); não roda com movimento reduzido nem no carrossel do celular
+  if (reduce || small.matches || !('IntersectionObserver' in window)) return;
   let touring = false;
   new IntersectionObserver(
     ([en]) => {

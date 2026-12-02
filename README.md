@@ -29,7 +29,7 @@ npm run icons      # regenera o sprite de ícones (src/assets/icons.svg) a parti
 
 **Blocos de exemplo:** logos, depoimentos e números do case aparecem com a etiqueta "Exemplo" enquanto `showPlaceholders: true`. Sem material real na hora de publicar, ponha `showPlaceholders: false` e eles somem.
 
-**Formulário:** compacto (nome, empresa, WhatsApp, Instagram/site, "O que você procura?" com **várias opções**, e duas listas suspensas para faturamento e investimento). Valida e abre o WhatsApp com a mensagem formatada: rótulos em negrito e uma lista com marcadores para o que a pessoa procura, mais as UTMs da URL. Não há backend; se quiser guardar os leads em planilha/CRM, o ponto de ligação é `src/js/form.js`.
+**Formulário:** compacto (nome, empresa, WhatsApp, Instagram/site, "O que você procura?" com **várias opções**, e uma lista suspensa para o faturamento). Valida e abre o WhatsApp com a mensagem formatada: rótulos em negrito e uma lista com marcadores para o que a pessoa procura, mais as UTMs da URL. Não há backend; se quiser guardar os leads em planilha/CRM, o ponto de ligação é `src/js/form.js`.
 
 ## Publicar no Cloudflare Pages
 

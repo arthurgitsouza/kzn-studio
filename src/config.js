@@ -6,16 +6,16 @@
 // ─────────────────────────────────────────────────────────────
 export const config = {
   siteName: 'KZN Marketing Studio',
-  siteUrl: 'https://kznstudio.example', // PENDENTE: domínio final (usado em OG/canonical)
+  siteUrl: 'https://kznstudio.com.br', // domínio final (usado em OG/canonical)
   city: 'São Luís, MA',
 
   whatsapp: {
-    number: '5598000000000', // PENDENTE: DDI + DDD + número, só dígitos (ex.: 5598912345678)
+    number: '559881341915', // DDI + DDD + número, só dígitos
     message: 'Olá! Vim pelo site da KZN Studio e quero estruturar meu marketing.',
   },
-  instagram: '', // PENDENTE: URL completa, ex.: https://instagram.com/seuperfil
-  email: '', //     PENDENTE: ex.: contato@kznstudio.com.br
-  portfolio: '', // PENDENTE: link do portfólio (Behance, Drive, site…)
+  instagram: 'https://instagram.com/kznstudio_',
+  email: 'kzndesign7@gmail.com',
+  portfolio: 'https://kzndesign.myportfolio.com',
   address: '', //   opcional
   mapsUrl: '', //   opcional
 
@@ -28,7 +28,7 @@ export const config = {
 
   // true  = mostra blocos de exemplo marcados (logos, depoimentos, números do case).
   // false = esconde tudo que ainda é placeholder (use quando for publicar sem esse material).
-  showPlaceholders: true,
+  showPlaceholders: false,
 
   // Vídeo de explicação do case (Sessão 7). Coloque o arquivo em public/case/ e o caminho aqui, ex.: '/case/explicacao.mp4'.
   // Vazio = o tile mostra o aviso "Exemplo" e a pendência aparece na lista do build.

@@ -141,7 +141,10 @@ export function initForm(config) {
     const url = waUrl(config, buildMessage(data));
 
     trackLead();
-    const win = window.open(url, '_blank', 'noopener');
+    // Sem a opção 'noopener' no window.open: com ela o navegador devolve null mesmo quando a aba abre,
+    // e a mensagem de "não abriu" aparecia sempre. O opener é cortado logo em seguida.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
     status.hidden = false;
     status.innerHTML = win
       ? 'Abrindo o WhatsApp com as informações do seu negócio… '

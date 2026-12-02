@@ -29,13 +29,33 @@ export function applyConfig(config) {
   document.querySelectorAll('[data-ig]').forEach((a) => setLink(a, config.instagram));
   document.querySelectorAll('[data-mail]').forEach((a) => setLink(a, config.email ? `mailto:${config.email}` : ''));
   document.querySelectorAll('[data-portfolio]').forEach((a) => setLink(a, config.portfolio));
+  // Seção marcada com data-hide-if-empty que só tem blocos de exemplo: some inteira (e os links para ela),
+  // em vez de mostrar um título solto. Quando entrar conteúdo real (sem data-pending), ela volta sozinha.
+  if (!config.showPlaceholders) {
+    document.querySelectorAll('[data-hide-if-empty]').forEach((sec) => {
+      const blocks = [...sec.querySelectorAll('ul, ol, figure, blockquote')].filter((el) => !el.closest('[data-pending]'));
+      if (blocks.length) return;
+      sec.hidden = true;
+      document.querySelectorAll(`a[href="#${sec.id}"]`).forEach((a) => ((a.closest('li') || a).hidden = true));
+    });
+  }
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
   // Só rastreia no site publicado: no servidor de desenvolvimento (npm run dev) não manda visita falsa para o Pixel/GTM do cliente
-  if (!import.meta.env?.DEV) injectTracking(config.tracking || {});
+  // Também não roda em prévias (Vercel, Cloudflare, localhost): só no domínio oficial definido em siteUrl.
+  if (!import.meta.env?.DEV && isProductionHost(config)) injectTracking(config.tracking || {});
 
   if (import.meta.env?.DEV && /^5598?0+$/.test(String(config.whatsapp.number))) {
     console.info('[KZN] WhatsApp ainda é o número de exemplo — troque em src/config.js');
+  }
+}
+
+function isProductionHost(config) {
+  try {
+    const prod = new URL(config.siteUrl).hostname.replace(/^www\./, '');
+    return location.hostname.replace(/^www\./, '') === prod;
+  } catch {
+    return false;
   }
 }
 
